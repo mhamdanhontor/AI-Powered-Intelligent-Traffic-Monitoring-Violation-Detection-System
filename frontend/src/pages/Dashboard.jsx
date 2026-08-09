@@ -6,7 +6,12 @@ import ProgressCard from "../components/ProgressCard";
 
 import StatisticsGrid from "../components/StatisticsGrid";
 
+import VideoResult from "../components/VideoResult";
+
+import ReportDownloads from "../components/ReportDownloads";
+
 import useUpload from "../hooks/useUpload";
+
 
 function Dashboard() {
 
@@ -28,60 +33,119 @@ function Dashboard() {
 
     } = useUpload();
 
+
     return (
 
         <Layout>
 
             <h2 className="mb-4">
-
                 AI Traffic Analysis Dashboard
-
             </h2>
+
+
+            {/* ==========================================
+                Upload
+            ========================================== */}
 
             <UploadCard
 
-                selectedFile={selectedFile}
+                selectedFile={
+                    selectedFile
+                }
 
-                setSelectedFile={setSelectedFile}
+                setSelectedFile={
+                    setSelectedFile
+                }
 
-                uploadVideo={uploadVideo}
+                uploadVideo={
+                    uploadVideo
+                }
 
-                loading={loading}
+                loading={
+                    loading
+                }
 
             />
+
+
+            {/* ==========================================
+                Processing Progress
+            ========================================== */}
 
             <ProgressCard
 
-                loading={loading}
+                loading={
+                    loading
+                }
 
-                progress={progress}
+                progress={
+                    progress
+                }
 
             />
+
+
+            {/* ==========================================
+                Statistics
+            ========================================== */}
 
             <StatisticsGrid
 
-                statistics={statistics}
+                statistics={
+                    statistics
+                }
 
             />
 
+
+            {/* ==========================================
+                Success Message
+            ========================================== */}
+
             {
+                result && (
 
-                result &&
+                    <div
+                        className="alert alert-success mt-4"
+                    >
 
-                <div
-                    className="alert alert-success mt-4"
-                >
+                        Video processed successfully.
 
-                    Video processed successfully.
+                    </div>
 
-                </div>
-
+                )
             }
+
+
+            {/* ==========================================
+                Processed Video
+            ========================================== */}
+
+            <VideoResult
+
+                result={
+                    result
+                }
+
+            />
+
+
+            {/* ==========================================
+                Reports
+            ========================================== */}
+
+            <ReportDownloads
+
+                result={
+                    result
+                }
+
+            />
 
         </Layout>
 
     );
-
 }
+
 
 export default Dashboard;

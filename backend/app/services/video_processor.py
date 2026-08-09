@@ -1,100 +1,255 @@
 import cv2
+import shutil
+import subprocess
+
 from uuid import uuid4
+from pathlib import Path
 
 from app.config import OUTPUT_FOLDER
 
 
 class VideoProcessor:
-    """
-    Handles all video input/output operations.
 
-    Responsibilities:
-    - Open input video
-    - Read frames
-    - Write output video
-    - Store video metadata (FPS, width, height, frame count)
-    """
+    def __init__(self, video_path):
 
-    def __init__(self, video_path: str):
+        self.video_path = video_path
 
-        self.cap = cv2.VideoCapture(video_path)
-
-        if not self.cap.isOpened():
-            raise Exception(f"Unable to open video: {video_path}")
-
-        # -----------------------------
-        # Video Properties
-        # -----------------------------
-        self.width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        self.height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-
-        self.fps = self.cap.get(cv2.CAP_PROP_FPS)
-
-        # Some videos return 0 FPS
-        if self.fps is None or self.fps <= 0:
-            self.fps = 30.0
-
-        self.total_frames = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
-
-        # -----------------------------
-        # Output Video
-        # -----------------------------
-        self.output_path = OUTPUT_FOLDER / f"{uuid4().hex}.mp4"
-
-        self.writer = cv2.VideoWriter(
-            str(self.output_path),
-            cv2.VideoWriter_fourcc(*"mp4v"),
-            self.fps,
-            (self.width, self.height),
+        self.cap = cv2.VideoCapture(
+            video_path
         )
 
-        self.current_frame = 0
+        if not self.cap.isOpened():
+            raise Exception(
+                "Unable to open video."
+            )
 
-    def read(self):
-        """
-        Read one frame from the video.
-        """
+        # --------------------------------------------------
+        # Video Information
+        # --------------------------------------------------
 
-        success, frame = self.cap.read()
+        self.width = int(
+            self.cap.get(
+                cv2.CAP_PROP_FRAME_WIDTH
+            )
+        )
 
-        if success:
-            self.current_frame += 1
+        self.height = int(
+            self.cap.get(
+                cv2.CAP_PROP_FRAME_HEIGHT
+            )
+        )
 
-        return success, frame
+        self.fps = self.cap.get(
+            cv2.CAP_PROP_FPS
+        )
 
-    def write(self, frame):
-        """
-        Write one frame to the output video.
-        """
+        if self.fps <= 0:
+            self.fps = 25.0
 
-        self.writer.write(frame)
+        # --------------------------------------------------
+        # Final Output
+        # --------------------------------------------------
 
-    def is_open(self):
-        """
-        Check whether the video is still open.
-        """
+        self.output_path = (
+            OUTPUT_FOLDER /
+            f"{uuid4().hex}.mp4"
+        )
 
-        return self.cap.isOpened()
+        # --------------------------------------------------
+        # Temporary OpenCV Output
+        # --------------------------------------------------
 
-    def get_progress(self):
-        """
-        Returns processing progress as a percentage.
-        """
+        self.temp_output_path = (
+            OUTPUT_FOLDER /
+            f"{uuid4().hex}_temp.mp4"
+        )
 
-        if self.total_frames == 0:
-            return 0.0
+        # --------------------------------------------------
+        # OpenCV Writer
+        # --------------------------------------------------
 
-        return (self.current_frame / self.total_frames) * 100
+        self.writer = cv2.VideoWriter(
+            str(self.temp_output_path),
+            cv2.VideoWriter_fourcc(
+                *"mp4v"
+            ),
+            self.fps,
+            (
+                self.width,
+                self.height
+            )
+        )
 
-    def release(self):
-        """
-        Release all resources.
-        """
+        if not self.writer.isOpened():
 
-        if self.cap is not None:
             self.cap.release()
 
-        if self.writer is not None:
-            self.writer.release()
+            raise Exception(
+                "Unable to create video writer."
+            )
 
-        cv2.destroyAllWindows()
+    # ======================================================
+    # Read Frame
+    # ======================================================
+
+    def read(self):
+
+        return self.cap.read()
+
+    # ======================================================
+    # Write Frame
+    # ======================================================
+
+    def write(self, frame):
+
+        if frame is None:
+            return
+
+        self.writer.write(
+            frame
+        )
+
+    # ======================================================
+    # Release + Convert
+    # ======================================================
+
+    def release(self):
+
+        self.cap.release()
+
+        self.writer.release()
+
+        # --------------------------------------------------
+        # Convert temporary video to H.264
+        # --------------------------------------------------
+
+        self._convert_to_browser_format()
+
+    # ======================================================
+    # FFmpeg Conversion
+    # ======================================================
+
+    def _convert_to_browser_format(self):
+
+        ffmpeg_path = shutil.which(
+            "ffmpeg"
+        )
+
+        # --------------------------------------------------
+        # FFmpeg unavailable
+        # --------------------------------------------------
+
+        if ffmpeg_path is None:
+
+            print(
+                "WARNING: FFmpeg not found."
+            )
+
+            print(
+                "Using OpenCV MP4 output instead."
+            )
+
+            try:
+
+                if self.output_path.exists():
+                    self.output_path.unlink()
+
+                Path(
+                    self.temp_output_path
+                ).replace(
+                    self.output_path
+                )
+
+            except Exception as error:
+
+                raise Exception(
+                    f"Unable to finalize video: {error}"
+                )
+
+            return
+
+        # --------------------------------------------------
+        # FFmpeg command
+        # --------------------------------------------------
+
+        command = [
+
+            ffmpeg_path,
+
+            "-y",
+
+            "-i",
+            str(
+                self.temp_output_path
+            ),
+
+            # Video codec
+            "-c:v",
+            "libx264",
+
+            # Browser-compatible pixel format
+            "-pix_fmt",
+            "yuv420p",
+
+            # Fast browser playback
+            "-movflags",
+            "+faststart",
+
+            # No audio because OpenCV output
+            # does not contain audio
+            "-an",
+
+            str(
+                self.output_path
+            ),
+        ]
+
+        try:
+
+            result = subprocess.run(
+                command,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+
+            if result.returncode != 0:
+
+                print(
+                    "FFmpeg conversion failed."
+                )
+
+                print(
+                    result.stderr
+                )
+
+                # --------------------------------------------------
+                # Fallback to OpenCV-generated video
+                # --------------------------------------------------
+
+                if self.output_path.exists():
+                    self.output_path.unlink()
+
+                Path(
+                    self.temp_output_path
+                ).replace(
+                    self.output_path
+                )
+
+                return
+
+        finally:
+
+            # --------------------------------------------------
+            # Delete temporary file
+            # --------------------------------------------------
+
+            if self.temp_output_path.exists():
+
+                try:
+
+                    self.temp_output_path.unlink()
+
+                except Exception:
+                    pass
