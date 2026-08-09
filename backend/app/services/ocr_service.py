@@ -1,92 +1,333 @@
 import cv2
-import re
+import numpy as np
 
 from paddleocr import PaddleOCR
 
 
 class OCRService:
+    """
+    License plate OCR service using PaddleOCR 3.x.
+
+    The service:
+    - Accepts OpenCV images
+    - Ensures the image is a valid 3-channel BGR image
+    - Runs PaddleOCR
+    - Extracts detected text
+    - Returns the best plate text
+    - Never crashes the complete video pipeline because of
+      one invalid plate crop
+    """
 
     def __init__(self):
 
         self.ocr = PaddleOCR(
-            use_angle_cls=True,
-            lang="en",
-            show_log=False,
+            lang="en"
         )
 
-    def read_plate(self, plate_crop):
+    def read_plate(self, image):
 
-        if plate_crop is None:
+        # --------------------------------------------------
+        # Validate input
+        # --------------------------------------------------
+
+        if image is None:
             return None
 
-        image = self.preprocess(plate_crop)
-
-        result = self.ocr.ocr(image)
-
-        if not result:
+        if not isinstance(image, np.ndarray):
             return None
 
-        text = ""
-
-        for line in result:
-
-            if line is None:
-                continue
-
-            for item in line:
-
-                if item is None:
-                    continue
-
-                text += item[1][0] + " "
-
-        text = text.strip()
-
-        text = self.clean_text(text)
-
-        if len(text) < 3:
+        if image.size == 0:
             return None
 
-        return text
+        # --------------------------------------------------
+        # Make sure image is uint8
+        # --------------------------------------------------
 
-    def preprocess(self, image):
+        if image.dtype != np.uint8:
 
-        gray = cv2.cvtColor(
-            image,
-            cv2.COLOR_BGR2GRAY,
+            image = np.clip(
+                image,
+                0,
+                255
+            ).astype(np.uint8)
+
+        # --------------------------------------------------
+        # PaddleOCR requires a proper image
+        # --------------------------------------------------
+
+        if len(image.shape) == 2:
+
+            # Grayscale -> BGR
+
+            image = cv2.cvtColor(
+                image,
+                cv2.COLOR_GRAY2BGR
+            )
+
+        elif len(image.shape) == 3:
+
+            # Handle images with unexpected channels
+
+            channels = image.shape[2]
+
+            if channels == 1:
+
+                image = cv2.cvtColor(
+                    image,
+                    cv2.COLOR_GRAY2BGR
+                )
+
+            elif channels == 4:
+
+                image = cv2.cvtColor(
+                    image,
+                    cv2.COLOR_BGRA2BGR
+                )
+
+            elif channels != 3:
+
+                return None
+
+        else:
+
+            return None
+
+        # --------------------------------------------------
+        # Ensure valid dimensions
+        # --------------------------------------------------
+
+        height, width = image.shape[:2]
+
+        if height < 5 or width < 10:
+            return None
+
+        # --------------------------------------------------
+        # Make memory contiguous
+        # --------------------------------------------------
+
+        image = np.ascontiguousarray(
+            image
         )
 
-        gray = cv2.resize(
-            gray,
-            None,
-            fx=2,
-            fy=2,
-            interpolation=cv2.INTER_CUBIC,
+        # --------------------------------------------------
+        # Run PaddleOCR
+        # --------------------------------------------------
+
+        try:
+
+            result = self.ocr.predict(
+                image
+            )
+
+        except Exception as error:
+
+            print(
+                f"OCR warning: {error}"
+            )
+
+            return None
+
+        # --------------------------------------------------
+        # Extract text
+        # --------------------------------------------------
+
+        return self._extract_text(
+            result
         )
 
-        gray = cv2.GaussianBlur(
-            gray,
-            (3, 3),
-            0,
+    # ======================================================
+    # Extract OCR Text
+    # ======================================================
+
+    def _extract_text(self, result):
+
+        if result is None:
+            return None
+
+        texts = []
+        scores = []
+
+        try:
+
+            # PaddleOCR 3.x returns a list of OCR result
+            # objects/dictionaries.
+
+            for item in result:
+
+                # ------------------------------------------
+                # Dictionary-style result
+                # ------------------------------------------
+
+                if isinstance(item, dict):
+
+                    rec_texts = item.get(
+                        "rec_texts",
+                        []
+                    )
+
+                    rec_scores = item.get(
+                        "rec_scores",
+                        []
+                    )
+
+                    if rec_texts:
+
+                        for index, text in enumerate(
+                            rec_texts
+                        ):
+
+                            if not text:
+                                continue
+
+                            text = self._clean_text(
+                                text
+                            )
+
+                            if not text:
+                                continue
+
+                            texts.append(text)
+
+                            if index < len(rec_scores):
+
+                                scores.append(
+                                    float(
+                                        rec_scores[index]
+                                    )
+                                )
+
+                            else:
+
+                                scores.append(
+                                    0.0
+                                )
+
+                # ------------------------------------------
+                # PaddleOCR result object
+                # ------------------------------------------
+
+                else:
+
+                    data = getattr(
+                        item,
+                        "json",
+                        None
+                    )
+
+                    if callable(data):
+
+                        data = data()
+
+                    if isinstance(data, dict):
+
+                        rec_texts = data.get(
+                            "rec_texts",
+                            []
+                        )
+
+                        rec_scores = data.get(
+                            "rec_scores",
+                            []
+                        )
+
+                        for index, text in enumerate(
+                            rec_texts
+                        ):
+
+                            if not text:
+                                continue
+
+                            text = self._clean_text(
+                                text
+                            )
+
+                            if not text:
+                                continue
+
+                            texts.append(text)
+
+                            if index < len(rec_scores):
+
+                                scores.append(
+                                    float(
+                                        rec_scores[index]
+                                    )
+                                )
+
+                            else:
+
+                                scores.append(
+                                    0.0
+                                )
+
+        except Exception as error:
+
+            print(
+                f"OCR parsing warning: {error}"
+            )
+
+            return None
+
+        # --------------------------------------------------
+        # Nothing detected
+        # --------------------------------------------------
+
+        if not texts:
+            return None
+
+        # --------------------------------------------------
+        # Select best result
+        # --------------------------------------------------
+
+        if scores and len(scores) == len(texts):
+
+            best_index = max(
+                range(len(scores)),
+                key=lambda index: scores[index]
+            )
+
+            return texts[best_index]
+
+        return texts[0]
+
+    # ======================================================
+    # Clean Plate Text
+    # ======================================================
+
+    @staticmethod
+    def _clean_text(text):
+
+        if text is None:
+            return None
+
+        text = str(text)
+
+        # Remove spaces and line breaks
+
+        text = text.replace(
+            " ",
+            ""
         )
 
-        _, thresh = cv2.threshold(
-            gray,
-            0,
-            255,
-            cv2.THRESH_BINARY + cv2.THRESH_OTSU,
+        text = text.replace(
+            "\n",
+            ""
         )
 
-        return thresh
-
-    def clean_text(self, text):
-
-        text = text.upper()
-
-        text = re.sub(
-            r"[^A-Z0-9]",
-            "",
-            text,
+        text = text.replace(
+            "\r",
+            ""
         )
 
-        return text
+        # Keep only alphanumeric characters
+
+        text = "".join(
+            character
+            for character in text
+            if character.isalnum()
+        )
+
+        if not text:
+            return None
+
+        return text.upper()

@@ -1,0 +1,50 @@
+[
+    {
+        "violation_type": "wrong_way",
+        "track_id": 3,
+        "vehicle_type": "truck",
+        "frame_number": 20,
+        "confidence": 0.14180730283260345,
+        "timestamp": "15:39:31",
+        "metadata": {
+            "direction": "up",
+            "allowed_direction": "down"
+        }
+    },
+    {
+        "violation_type": "wrong_way",
+        "track_id": 46,
+        "vehicle_type": "car",
+        "frame_number": 32,
+        "confidence": 0.4369542896747589,
+        "timestamp": "15:39:32",
+        "metadata": {
+            "direction": "up",
+            "allowed_direction": "down"
+        }
+    },
+    {
+        "violation_type": "wrong_way",
+        "track_id": 42,
+        "vehicle_type": "car",
+        "frame_number": 33,
+        "confidence": 0.22130098938941956,
+        "timestamp": "15:39:32",
+        "metadata": {
+            "direction": "left",
+            "allowed_direction": "down"
+        }
+    },
+    {
+        "violation_type": "wrong_way",
+        "track_id": 52,
+        "vehicle_type": "car",
+        "frame_number": 44,
+        "confidence": 0.4279198944568634,
+        "timestamp": "15:39:34",
+        "metadata": {
+            "direction": "left",
+            "allowed_direction": "down"
+        }
+    }
+]
