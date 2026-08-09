@@ -12,6 +12,8 @@ import ReportDownloads from "../components/ReportDownloads";
 
 import useUpload from "../hooks/useUpload";
 
+import ViolationTable from "../components/ViolationTable";
+
 
 function Dashboard() {
 
@@ -127,6 +129,14 @@ function Dashboard() {
                     result
                 }
 
+            />
+{/* ==========================================
+    Violations
+========================================== */}
+            <ViolationTable
+                violations={
+                    result?.violations
+                }
             />
 
 
