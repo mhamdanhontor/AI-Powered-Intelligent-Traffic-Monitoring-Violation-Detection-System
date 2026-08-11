@@ -13,31 +13,16 @@ export default defineConfig({
 
         proxy: {
 
-            "/upload": {
-                target: "http://127.0.0.1:8000",
-                changeOrigin: true
-            },
-
-            "/output": {
-                target: "http://127.0.0.1:8000",
-                changeOrigin: true
-            },
-
-            "/database": {
-                target: "http://127.0.0.1:8000",
-                changeOrigin: true
-            },
-
-            "/health": {
-                target: "http://127.0.0.1:8000",
-                changeOrigin: true
-            },
-
             "/api": {
+
                 target: "http://127.0.0.1:8000",
+
                 changeOrigin: true
+
             }
 
         }
+
     }
+
 });

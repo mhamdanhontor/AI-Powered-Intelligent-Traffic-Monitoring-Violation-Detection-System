@@ -14,26 +14,21 @@ import useUpload from "../hooks/useUpload";
 
 import ViolationTable from "../components/ViolationTable";
 
+import VehicleTable from "../components/VehicleTable";
+
 
 function Dashboard() {
 
-    const {
-
-        selectedFile,
-
-        setSelectedFile,
-
-        uploadVideo,
-
-        loading,
-
-        progress,
-
-        result,
-
-        statistics,
-
-    } = useUpload();
+const {
+    selectedFile,
+    setSelectedFile,
+    uploadVideo,
+    loading,
+    progress,
+    result,
+    statistics,
+    vehicles,
+} = useUpload();
 
 
     return (
@@ -138,6 +133,14 @@ function Dashboard() {
                     result?.violations
                 }
             />
+
+{/* ==========================================
+    Detected Vehicles
+========================================== */}
+
+<VehicleTable
+    vehicles={vehicles}
+/>
 
 
             {/* ==========================================

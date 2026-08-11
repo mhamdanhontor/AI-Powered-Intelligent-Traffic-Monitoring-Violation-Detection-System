@@ -1,11 +1,23 @@
 [
     {
         "violation_type": "wrong_way",
-        "track_id": 105,
+        "track_id": 133,
+        "vehicle_type": "car",
+        "frame_number": 16,
+        "confidence": 0.6450211405754089,
+        "timestamp": "21:23:46",
+        "metadata": {
+            "direction": "up",
+            "allowed_direction": "down"
+        }
+    },
+    {
+        "violation_type": "wrong_way",
+        "track_id": 143,
         "vehicle_type": "car",
         "frame_number": 17,
-        "confidence": 0.7730991244316101,
-        "timestamp": "16:55:48",
+        "confidence": 0.645795464515686,
+        "timestamp": "21:23:46",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -13,11 +25,11 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 120,
+        "track_id": 161,
         "vehicle_type": "car",
-        "frame_number": 17,
-        "confidence": 0.7702704668045044,
-        "timestamp": "16:55:48",
+        "frame_number": 19,
+        "confidence": 0.5589996576309204,
+        "timestamp": "21:23:46",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -25,11 +37,11 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 132,
+        "track_id": 141,
         "vehicle_type": "car",
-        "frame_number": 23,
-        "confidence": 0.5391959547996521,
-        "timestamp": "16:55:49",
+        "frame_number": 22,
+        "confidence": 0.5261349081993103,
+        "timestamp": "21:23:47",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -37,11 +49,11 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 139,
+        "track_id": 134,
         "vehicle_type": "car",
-        "frame_number": 28,
-        "confidence": 0.6146938800811768,
-        "timestamp": "16:55:51",
+        "frame_number": 24,
+        "confidence": 0.565519392490387,
+        "timestamp": "21:23:47",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -49,11 +61,11 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 106,
+        "track_id": 185,
         "vehicle_type": "car",
-        "frame_number": 31,
-        "confidence": 0.31350216269493103,
-        "timestamp": "16:55:52",
+        "frame_number": 34,
+        "confidence": 0.6352010369300842,
+        "timestamp": "21:23:48",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -61,11 +73,11 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 125,
+        "track_id": 186,
         "vehicle_type": "car",
-        "frame_number": 31,
-        "confidence": 0.6693698763847351,
-        "timestamp": "16:55:52",
+        "frame_number": 37,
+        "confidence": 0.5021978616714478,
+        "timestamp": "21:23:49",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -73,11 +85,11 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 138,
+        "track_id": 201,
         "vehicle_type": "car",
-        "frame_number": 32,
-        "confidence": 0.7594863772392273,
-        "timestamp": "16:55:52",
+        "frame_number": 45,
+        "confidence": 0.31444549560546875,
+        "timestamp": "21:23:50",
         "metadata": {
             "direction": "up",
             "allowed_direction": "down"
@@ -85,25 +97,13 @@
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 172,
+        "track_id": 206,
         "vehicle_type": "car",
-        "frame_number": 44,
-        "confidence": 0.660605251789093,
-        "timestamp": "16:55:55",
+        "frame_number": 49,
+        "confidence": 0.6644551157951355,
+        "timestamp": "21:23:51",
         "metadata": {
             "direction": "up",
-            "allowed_direction": "down"
-        }
-    },
-    {
-        "violation_type": "wrong_way",
-        "track_id": 157,
-        "vehicle_type": "car",
-        "frame_number": 51,
-        "confidence": 0.4629669785499573,
-        "timestamp": "16:55:57",
-        "metadata": {
-            "direction": "left",
             "allowed_direction": "down"
         }
     }

@@ -81,7 +81,7 @@ function ReportDownloads({ result }) {
                     </button>
 
                     <a
-                        href="/database/download"
+                        href="/api/database/download"
                         className="btn btn-secondary"
                     >
                         Download SQLite Database

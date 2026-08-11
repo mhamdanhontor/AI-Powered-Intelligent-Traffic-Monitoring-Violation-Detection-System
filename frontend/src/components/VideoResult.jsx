@@ -4,6 +4,7 @@ function VideoResult({ result }) {
         return null;
     }
 
+
     const filename =
         result.output_video
             .split("\\")
@@ -11,10 +12,13 @@ function VideoResult({ result }) {
             .split("/")
             .pop();
 
+
     const videoUrl =
-        `/output/${encodeURIComponent(filename)}`;
+        `/api/output/${encodeURIComponent(filename)}`;
+
 
     return (
+
         <div className="card shadow-sm mt-4">
 
             <div className="card-body">
@@ -22,6 +26,7 @@ function VideoResult({ result }) {
                 <h4 className="mb-3">
                     Processed Video
                 </h4>
+
 
                 <div className="ratio ratio-16x9 bg-dark">
 
@@ -43,6 +48,7 @@ function VideoResult({ result }) {
 
                 </div>
 
+
                 <div className="mt-3">
 
                     <a
@@ -58,7 +64,10 @@ function VideoResult({ result }) {
             </div>
 
         </div>
+
     );
+
 }
+
 
 export default VideoResult;

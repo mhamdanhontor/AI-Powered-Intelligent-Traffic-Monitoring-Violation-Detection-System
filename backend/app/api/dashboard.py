@@ -3,11 +3,16 @@ from fastapi import APIRouter
 from app.database import SessionLocal
 from app.models.violation_model import Violation
 
+
 router = APIRouter(
     prefix="/api",
     tags=["Dashboard"],
 )
 
+
+# =========================================================
+# HEALTH
+# =========================================================
 
 @router.get("/health")
 def health():
@@ -16,6 +21,10 @@ def health():
         "status": "ok"
     }
 
+
+# =========================================================
+# VIOLATIONS
+# =========================================================
 
 @router.get("/violations")
 def get_violations():
@@ -28,12 +37,48 @@ def get_violations():
             Violation
         ).all()
 
-        return violations
+        result = []
+
+        for violation in violations:
+
+            result.append({
+
+                "id": violation.id,
+
+                "violation_type":
+                    violation.violation_type,
+
+                "track_id":
+                    violation.track_id,
+
+                "vehicle_type":
+                    violation.vehicle_type,
+
+                "confidence":
+                    violation.confidence,
+
+                "frame_number":
+                    violation.frame_number,
+
+                "timestamp":
+                    violation.timestamp,
+
+                # Do NOT return violation.metadata here.
+                # SQLAlchemy reserves "metadata".
+                "metadata": {}
+
+            })
+
+        return result
 
     finally:
 
         db.close()
 
+
+# =========================================================
+# STATISTICS
+# =========================================================
 
 @router.get("/statistics")
 def statistics():
@@ -50,15 +95,18 @@ def statistics():
         wrong_way = 0
         helmet = 0
 
-        for v in violations:
+        for violation in violations:
 
-            if v.violation_type == "overspeed":
+            if violation.violation_type == "overspeed":
+
                 overspeed += 1
 
-            elif v.violation_type == "wrong_way":
+            elif violation.violation_type == "wrong_way":
+
                 wrong_way += 1
 
-            elif v.violation_type == "no_helmet":
+            elif violation.violation_type == "no_helmet":
+
                 helmet += 1
 
         return {
@@ -78,8 +126,12 @@ def statistics():
         db.close()
 
 
+# =========================================================
+# VEHICLES
+# =========================================================
+
 @router.get("/vehicles")
-def vehicles():
+def get_vehicles():
 
     db = SessionLocal()
 
@@ -89,19 +141,82 @@ def vehicles():
             Violation
         ).all()
 
-        ids = []
+        vehicles = {}
 
         for violation in violations:
 
-            if violation.track_id not in ids:
+            track_id = violation.track_id
 
-                ids.append(
-                    violation.track_id
+            # ---------------------------------------------
+            # Create vehicle record
+            # ---------------------------------------------
+
+            if track_id not in vehicles:
+
+                vehicles[track_id] = {
+
+                    "track_id": track_id,
+
+                    "vehicle_type": (
+                        violation.vehicle_type
+                        if violation.vehicle_type
+                        else "unknown"
+                    ),
+
+                    "confidence": (
+                        float(violation.confidence)
+                        if violation.confidence is not None
+                        else 0
+                    ),
+
+                    "frame_number": (
+                        violation.frame_number
+                        if violation.frame_number is not None
+                        else 0
+                    ),
+
+                    "timestamp": violation.timestamp,
+
+                    "violations": []
+
+                }
+
+            # ---------------------------------------------
+            # Add violation information
+            # ---------------------------------------------
+
+            vehicles[track_id]["violations"].append({
+
+                "violation_type":
+                    violation.violation_type,
+
+                "frame_number":
+                    violation.frame_number,
+
+                "timestamp":
+                    violation.timestamp,
+
+                "confidence": (
+                    float(violation.confidence)
+                    if violation.confidence is not None
+                    else 0
                 )
+
+            })
+
+        # -------------------------------------------------
+        # Convert dictionary to list
+        # -------------------------------------------------
+
+        vehicle_list = list(
+            vehicles.values()
+        )
 
         return {
 
-            "vehicles": len(ids)
+            "total": len(vehicle_list),
+
+            "vehicles": vehicle_list
 
         }
 

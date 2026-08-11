@@ -8,25 +8,10 @@ from app.services.detection_service import detect_vehicles
 from app.config import OUTPUT_FOLDER
 
 
-router = APIRouter()
-
-
-@router.get("/")
-async def home():
-
-    return {
-        "project": "AI Traffic Analysis System",
-        "version": "1.0.0",
-        "status": "Running"
-    }
-
-
-@router.get("/health")
-async def health():
-
-    return {
-        "status": "healthy"
-    }
+router = APIRouter(
+    prefix="/api",
+    tags=["Main API"]
+)
 
 
 # =========================================================
