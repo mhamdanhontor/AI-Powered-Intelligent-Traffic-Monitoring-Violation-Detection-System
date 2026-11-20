@@ -21,7 +21,8 @@ class OCRService:
     def __init__(self):
 
         self.ocr = PaddleOCR(
-            lang="en"
+            lang="en",
+            enable_mkldnn=False,
         )
 
     def read_plate(self, image):

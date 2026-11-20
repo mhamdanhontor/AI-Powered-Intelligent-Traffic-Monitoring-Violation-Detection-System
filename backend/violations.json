@@ -1,110 +1,161 @@
 [
     {
+        "violation_type": "no_helmet",
+        "track_id": 277,
+        "vehicle_type": "Motorcycle",
+        "frame_number": 2,
+        "confidence": 0.69,
+        "timestamp": "2026-11-16 22:38:07",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "LEB-8249",
+        "challan_id": "CH-2026-AFAA4E17",
+        "fine_amount": 1000.0,
+        "metadata": {
+            "helmet": false,
+            "offense": "Operating two-wheeler without mandatory safety helmet (Motor Vehicles Ordinance)",
+            "helmet_confidence": 0.69,
+            "crop_url": ""
+        }
+    },
+    {
         "violation_type": "wrong_way",
-        "track_id": 133,
+        "track_id": 280,
+        "vehicle_type": "motorcycle",
+        "frame_number": 15,
+        "confidence": 0.5,
+        "timestamp": "2026-11-16 22:38:50",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "",
+        "challan_id": "CH-2026-5294E485",
+        "fine_amount": 3000.0,
+        "metadata": {
+            "direction": "right",
+            "allowed_direction": "left",
+            "offense": "Vehicle moving right contrary to permitted left flow"
+        }
+    },
+    {
+        "violation_type": "wrong_way",
+        "track_id": 287,
         "vehicle_type": "car",
         "frame_number": 16,
-        "confidence": 0.6450211405754089,
-        "timestamp": "21:23:46",
+        "confidence": 0.35,
+        "timestamp": "2026-11-16 22:38:53",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "",
+        "challan_id": "CH-2026-2C81E81E",
+        "fine_amount": 3000.0,
         "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
+            "direction": "right",
+            "allowed_direction": "left",
+            "offense": "Vehicle moving right contrary to permitted left flow"
         }
     },
     {
         "violation_type": "wrong_way",
-        "track_id": 143,
-        "vehicle_type": "car",
-        "frame_number": 17,
-        "confidence": 0.645795464515686,
-        "timestamp": "21:23:46",
+        "track_id": 283,
+        "vehicle_type": "motorcycle",
+        "frame_number": 26,
+        "confidence": 0.16,
+        "timestamp": "2026-11-16 22:39:27",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "",
+        "challan_id": "CH-2026-2C050636",
+        "fine_amount": 3000.0,
         "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
+            "direction": "right",
+            "allowed_direction": "left",
+            "offense": "Vehicle moving right contrary to permitted left flow"
         }
     },
     {
-        "violation_type": "wrong_way",
-        "track_id": 161,
-        "vehicle_type": "car",
-        "frame_number": 19,
-        "confidence": 0.5589996576309204,
-        "timestamp": "21:23:46",
-        "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
-        }
-    },
-    {
-        "violation_type": "wrong_way",
-        "track_id": 141,
-        "vehicle_type": "car",
-        "frame_number": 22,
-        "confidence": 0.5261349081993103,
-        "timestamp": "21:23:47",
-        "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
-        }
-    },
-    {
-        "violation_type": "wrong_way",
-        "track_id": 134,
-        "vehicle_type": "car",
-        "frame_number": 24,
-        "confidence": 0.565519392490387,
-        "timestamp": "21:23:47",
-        "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
-        }
-    },
-    {
-        "violation_type": "wrong_way",
-        "track_id": 185,
-        "vehicle_type": "car",
+        "violation_type": "no_helmet",
+        "track_id": 278,
+        "vehicle_type": "Motorcycle",
         "frame_number": 34,
-        "confidence": 0.6352010369300842,
-        "timestamp": "21:23:48",
+        "confidence": 0.37,
+        "timestamp": "2026-11-16 22:39:47",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "LEB-8286",
+        "challan_id": "CH-2026-CE2DC064",
+        "fine_amount": 1000.0,
         "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
+            "helmet": false,
+            "offense": "Operating two-wheeler without mandatory safety helmet (Motor Vehicles Ordinance)",
+            "helmet_confidence": 0.37,
+            "crop_url": ""
         }
     },
     {
-        "violation_type": "wrong_way",
-        "track_id": 186,
-        "vehicle_type": "car",
-        "frame_number": 37,
-        "confidence": 0.5021978616714478,
-        "timestamp": "21:23:49",
+        "violation_type": "pothole",
+        "track_id": 1,
+        "vehicle_type": "Road Infrastructure",
+        "frame_number": 53,
+        "confidence": 0.75,
+        "timestamp": "2026-11-16 22:40:19",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "",
+        "challan_id": "",
+        "fine_amount": 0.0,
         "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
+            "hazard_type": "Road Pothole / Crater",
+            "severity": "Minor",
+            "area_pixels": 1270,
+            "coordinates": "X:364, Y:600",
+            "status": "Road Maintenance Required"
         }
     },
     {
-        "violation_type": "wrong_way",
-        "track_id": 201,
+        "violation_type": "overspeed",
+        "track_id": 325,
         "vehicle_type": "car",
-        "frame_number": 45,
-        "confidence": 0.31444549560546875,
-        "timestamp": "21:23:50",
+        "frame_number": 77,
+        "confidence": 1.0,
+        "timestamp": "2026-11-16 22:41:09",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "",
+        "challan_id": "CH-2026-60D86B3B",
+        "fine_amount": 1670.0,
         "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
+            "speed_kmh": 63.4,
+            "speed_limit_kmh": 60.0,
+            "excess_kmh": 3.4
         }
     },
     {
-        "violation_type": "wrong_way",
-        "track_id": 206,
-        "vehicle_type": "car",
-        "frame_number": 49,
-        "confidence": 0.6644551157951355,
-        "timestamp": "21:23:51",
+        "violation_type": "no_helmet",
+        "track_id": 318,
+        "vehicle_type": "Motorcycle",
+        "frame_number": 79,
+        "confidence": 0.29,
+        "timestamp": "2026-11-16 22:41:14",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "LEB-9766",
+        "challan_id": "CH-2026-2E1E367A",
+        "fine_amount": 1000.0,
         "metadata": {
-            "direction": "up",
-            "allowed_direction": "down"
+            "helmet": false,
+            "offense": "Operating two-wheeler without mandatory safety helmet (Motor Vehicles Ordinance)",
+            "helmet_confidence": 0.29,
+            "crop_url": ""
+        }
+    },
+    {
+        "violation_type": "no_helmet",
+        "track_id": 336,
+        "vehicle_type": "Motorcycle",
+        "frame_number": 101,
+        "confidence": 0.33,
+        "timestamp": "2026-11-16 22:42:55",
+        "video_name": "6c464ae23afa4ad68b3561d896ea6648.mp4",
+        "plate_text": "LEB-8732",
+        "challan_id": "CH-2026-F3409ECD",
+        "fine_amount": 1000.0,
+        "metadata": {
+            "helmet": false,
+            "offense": "Operating two-wheeler without mandatory safety helmet (Motor Vehicles Ordinance)",
+            "helmet_confidence": 0.33,
+            "crop_url": ""
         }
     }
 ]

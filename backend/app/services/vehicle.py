@@ -81,6 +81,32 @@ class Vehicle:
     plate_crop = None
 
     # =====================================================
+    # Overweight Vehicle Detection
+    # =====================================================
+
+    is_overweight: bool = False
+
+    estimated_weight: Optional[float] = None
+
+    weight_limit: Optional[float] = None
+
+    overload_pct: Optional[float] = None
+
+    # =====================================================
+    # Littering Detection
+    # =====================================================
+
+    littered: bool = False
+
+    litter_details: Optional[dict] = None
+
+    # =====================================================
+    # Challan
+    # =====================================================
+
+    challan_id: Optional[str] = None
+
+    # =====================================================
     # Extra Metadata
     # =====================================================
 
@@ -130,6 +156,11 @@ class Vehicle:
             "direction": self.direction,
             "has_helmet": self.has_helmet,
             "plate_text": self.plate_text,
+            "is_overweight": self.is_overweight,
+            "estimated_weight": self.estimated_weight,
+            "littered": self.littered,
+            "challan_id": self.challan_id,
             "bbox": self.bbox,
             "center": self.center,
+            "frame_number": self.frame_number,
         }

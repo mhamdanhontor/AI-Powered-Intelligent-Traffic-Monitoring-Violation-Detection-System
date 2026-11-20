@@ -5,19 +5,24 @@ An AI-powered traffic monitoring and analysis system for processing CCTV/traffic
 ## Features
 
 - Vehicle detection with YOLO11
-- Vehicle tracking and track IDs
-- Vehicle counting
+- Vehicle tracking and track IDs (ByteTrack)
+- Bidirectional vehicle counting (Adaptive lines)
 - Vehicle classification
 - Counting-line analysis
-- Speed-estimation pipeline
-- Wrong-way detection
-- Helmet-status detection pipeline
-- Number-plate detection and OCR pipeline
-- Traffic-violation recording
-- Annotated processed-video generation
-- SQLite persistence
+- Speed-estimation pipeline (Bidirectional + Trajectory fallback)
+- Wrong-way detection (Adaptive dominant flow)
+- Helmet-status detection pipeline (Fixed false positive filtering)
+- Number-plate detection and cached OCR pipeline
+- **Overweight vehicle violation detection** (3D volumetric load & perspective estimation)
+- **Road surface pothole & crater hazard detection**
+- **Vehicle littering & trash-dropping detection**
+- **Automated Electronic Challan (E-Citation) generation system**
+- Official printable/downloadable E-Challan receipts with fine amounts and legal violation codes
+- Traffic-violation recording with multi-video isolation
+- Annotated processed-video generation (HUD stats, defect & violation tags)
+- SQLite persistence (Violations, Tracked Vehicles, Challans)
 - JSON reporting
-- React dashboard
+- React + Vite dashboard
 - Processed-video playback and download
 - JSON report download
 - SQLite database download
@@ -278,6 +283,9 @@ React Dashboard
 | GET | `/api/violations` | Get stored violations |
 | GET | `/api/statistics` | Get violation statistics |
 | GET | `/api/vehicles` | Get vehicle dashboard data |
+| GET | `/api/challans` | Get electronic citations / challans |
+| GET | `/api/challans/{challan_no}` | Get specific challan details |
+| GET | `/api/potholes` | Get road surface defects & potholes |
 | GET | `/api/output/{filename}` | Stream processed video |
 | GET | `/api/database/download` | Download SQLite database |
 
