@@ -1,0 +1,6 @@
+path: C:/Users/My Computer/OneDrive/Desktop/Personal/University Data/7th semester/AI-Traffic-Analysis-System/research/datasets/plate_pk
+train: images/train
+val: images/val
+names:
+  0: license_plate
+nc: 1

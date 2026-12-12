@@ -22,6 +22,11 @@ from app.services.plate_detector import PlateDetector
 from app.services.ocr_service import OCRService
 from app.services.annotator import FrameAnnotator
 from app.services.challan_service import ChallanService
+from app.services.red_light_detector import RedLightDetector
+from app.services.triple_riding_detector import TripleRidingDetector
+from app.services.near_miss_detector import NearMissDetector
+from app.services.congestion_forecaster import congestion_forecaster
+from app.services.plate_validator import postprocess_ocr_plate
 
 
 class LiveStreamManager:
@@ -67,12 +72,26 @@ class LiveStreamManager:
             violation_manager=self.violation_manager,
             challan_service=self.challan_service,
         )
+        self.red_light_detector = RedLightDetector(
+            violation_manager=self.violation_manager,
+            video_name="live_stream",
+        )
+        self.triple_riding_detector = TripleRidingDetector(
+            violation_manager=self.violation_manager,
+            video_name="live_stream",
+        )
+        self.near_miss_detector = NearMissDetector(
+            violation_manager=self.violation_manager,
+            video_name="live_stream",
+        )
         self.plate_detector = PlateDetector()
         self.ocr_service = OCRService()
 
         self.active_vehicles_count = 0
         self.total_violations_count = 0
         self.last_db_save = 0
+        self.reconnect_attempts = 0
+        self.last_error = ""
 
     def start_stream(self, source: str) -> bool:
         with self.lock:
@@ -102,12 +121,33 @@ class LiveStreamManager:
                 pass
             self.cap = None
 
+    def _reconnect(self):
+        self.reconnect_attempts += 1
+        delay = min(5.0, 0.4 * self.reconnect_attempts)
+        time.sleep(delay)
+        if self.cap:
+            try:
+                self.cap.release()
+            except Exception:
+                pass
+        src = 0 if self.source_url in ("0", "", "webcam") else self.source_url
+        self.cap = cv2.VideoCapture(src)
+        if self.cap.isOpened():
+            self.reconnect_attempts = 0
+            self.last_error = ""
+        else:
+            self.last_error = f"Reconnect failed for {self.source_url}"
+
     def _process_loop(self):
         frame_number = 0
-        while self.is_running and self.cap and self.cap.isOpened():
+        while self.is_running:
+            if self.cap is None or not self.cap.isOpened():
+                self._reconnect()
+                continue
+
             ret, frame = self.cap.read()
             if not ret or frame is None:
-                time.sleep(0.05)
+                self._reconnect()
                 continue
 
             frame_number += 1
@@ -119,6 +159,8 @@ class LiveStreamManager:
             self.speed_estimator.frame_height = h
             self.speed_estimator.line1 = int(h * 0.35)
             self.speed_estimator.line2 = int(h * 0.65)
+            self.red_light_detector.frame_height = h
+            self.red_light_detector.stop_line_y = int(h * 0.72)
 
             # 1. Potholes (Every 2nd frame, focused on road asphalt ROI)
             potholes = []
@@ -154,6 +196,7 @@ class LiveStreamManager:
                         if not cached_text or len(str(cached_text).strip()) < 3:
                             read_text = self.ocr_service.read_plate(v.plate_crop)
                             if read_text and len(str(read_text).strip()) >= 3:
+                                read_text = postprocess_ocr_plate(read_text) or read_text
                                 self.plate_detector.update_cached_text(v.track_id, read_text)
                                 v.plate_text = read_text
                         else:
@@ -172,11 +215,12 @@ class LiveStreamManager:
                 self.violation_manager.add_overspeed(v, video_name="live_stream")
                 self.wrong_way_detector.update(v)
                 self.overweight_detector.update(v, frame_width=w, frame_height=h)
+                self.red_light_detector.update(v)
 
             # 6. Helmet detection (analyzes two-wheelers and persons)
             self.helmet_detector.update(frame, vehicles)
 
-            # 7. Littering detection
+            # 7. Littering + triple-riding + near-miss
             self.litter_detector.update(
                 frame=frame,
                 vehicles=vehicles,
@@ -184,6 +228,15 @@ class LiveStreamManager:
                 frame_number=frame_number,
                 video_name="live_stream",
             )
+            self.triple_riding_detector.update(vehicles, vehicle_results)
+            self.near_miss_detector.update(vehicles)
+
+            if frame_number % 30 == 0:
+                congestion_forecaster.record(
+                    vehicle_count=self.active_vehicles_count,
+                    camera_id="live_stream",
+                    persist=True,
+                )
 
             # 8. Immediate Database Persistence
             current_count = self.violation_manager.get_count()
@@ -204,8 +257,8 @@ class LiveStreamManager:
             # Add Live Watermark & Status Tag
             cv2.putText(
                 annotated,
-                f"LIVE MONITORING [FPS: 20] | Violations: {self.violation_manager.get_count()}",
-                (w - 420, 24),
+                f"LIVE | Violations: {self.violation_manager.get_count()} | Reconnects: {self.reconnect_attempts}",
+                (max(10, w - 460), 24),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.55,
                 (0, 0, 255),

@@ -328,6 +328,15 @@ class OCRService:
             if character.isalnum()
         )
 
+        # Pakistan plate normalization / validation
+        try:
+            from app.services.plate_validator import postprocess_ocr_plate
+            pk = postprocess_ocr_plate(text)
+            if pk:
+                return pk
+        except Exception:
+            pass
+
         if not text:
             return None
 

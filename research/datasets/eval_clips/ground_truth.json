@@ -1,0 +1,108 @@
+{
+  "dataset": "eval_clips_pk_synthetic",
+  "clips": [
+    {
+      "clip_id": "clip_overspeed_01",
+      "video": "videos/clip_overspeed_01.mp4",
+      "label": "overspeed",
+      "plate_gt": "FSD-3928",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "speed_gt": 82.0
+      }
+    },
+    {
+      "clip_id": "clip_wrongway_01",
+      "video": "videos/clip_wrongway_01.mp4",
+      "label": "wrong_way",
+      "plate_gt": "LHR-7099",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "direction": "up"
+      }
+    },
+    {
+      "clip_id": "clip_nohelmet_01",
+      "video": "videos/clip_nohelmet_01.mp4",
+      "label": "no_helmet",
+      "plate_gt": "FSD-5291",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "has_helmet": false
+      }
+    },
+    {
+      "clip_id": "clip_helmet_ok_01",
+      "video": "videos/clip_helmet_ok_01.mp4",
+      "label": "none",
+      "plate_gt": "ICT-1182",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "has_helmet": true
+      }
+    },
+    {
+      "clip_id": "clip_redlight_01",
+      "video": "videos/clip_redlight_01.mp4",
+      "label": "red_light",
+      "plate_gt": "ISB-6057",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "light": "RED"
+      }
+    },
+    {
+      "clip_id": "clip_triple_01",
+      "video": "videos/clip_triple_01.mp4",
+      "label": "triple_riding",
+      "plate_gt": "QT-6826",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "riders": 3
+      }
+    },
+    {
+      "clip_id": "clip_nearmiss_01",
+      "video": "videos/clip_nearmiss_01.mp4",
+      "label": "near_miss",
+      "plate_gt": "PES-1009",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "pair": true
+      }
+    },
+    {
+      "clip_id": "clip_normal_01",
+      "video": "videos/clip_normal_01.mp4",
+      "label": "none",
+      "plate_gt": "QT-9519",
+      "fps": 12,
+      "frames": 48,
+      "metadata": {
+        "speed_gt": 45.0
+      }
+    }
+  ],
+  "labels": [
+    "near_miss",
+    "no_helmet",
+    "none",
+    "overspeed",
+    "red_light",
+    "triple_riding",
+    "wrong_way"
+  ],
+  "metrics_supported": [
+    "detection_f1",
+    "ocr_word_accuracy",
+    "speed_mae",
+    "latency_fps"
+  ]
+}

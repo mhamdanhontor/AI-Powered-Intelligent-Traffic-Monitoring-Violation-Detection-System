@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_nohelmet_01",
+  "video": "videos/clip_nohelmet_01.mp4",
+  "label": "no_helmet",
+  "plate_gt": "FSD-5291",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "has_helmet": false
+  }
+}

@@ -13,16 +13,15 @@ import PotholeTable from "../components/PotholeTable";
 import LiveStreamCard from "../components/LiveStreamCard";
 import AnalyticsCharts from "../components/AnalyticsCharts";
 import CitizenSmsGateway from "../components/CitizenSmsGateway";
+import CalibrationPanel from "../components/CalibrationPanel";
+import EvaluationPanel from "../components/EvaluationPanel";
+import CongestionPanel from "../components/CongestionPanel";
+import MultiCameraPanel from "../components/MultiCameraPanel";
+import EvidencePanel from "../components/EvidencePanel";
+import SecurityPanel from "../components/SecurityPanel";
 import {
-  FaShieldAlt,
   FaVideo,
-  FaMobileAlt,
   FaFileInvoiceDollar,
-  FaExclamationTriangle,
-  FaRoad,
-  FaCar,
-  FaSms,
-  FaChartPie,
   FaCheckCircle,
 } from "react-icons/fa";
 
@@ -110,22 +109,28 @@ function Dashboard() {
         <div>
           <div className="d-flex align-items-center gap-2 mb-1">
             <span className="badge bg-info text-dark font-monospace text-uppercase" style={{ fontSize: "0.72rem" }}>
-              FYP EVALUATION BUILD 2.0
+              FYP BUILD 3.0 · SECURE
             </span>
-            <span className="text-secondary small font-monospace">• LIVE INTELLIGENCE</span>
+            <span className="text-secondary small font-monospace">• MULTI-MODULE ITS</span>
           </div>
           <h2 className="mb-1 text-white fw-bold tracking-tight">
             {activeTab === "overview" && "Executive Command Center"}
             {activeTab === "cctv" && "CCTV Video Batch Processing & Forensics"}
             {activeTab === "live" && "Real-Time Mobile Camera / RTSP Surveillance"}
+            {activeTab === "multicam" && "Multi-Camera City Command Grid"}
             {activeTab === "challans" && "Automated E-Challan Issuance Registry"}
             {activeTab === "violations" && "Traffic Infractions & Hazard Intelligence"}
+            {activeTab === "evidence" && "Tamper-Evident Evidence Vault"}
             {activeTab === "potholes" && "Road Surface Health & Crater Telemetry"}
             {activeTab === "vehicles" && "Tracked Vehicles Fleet & Speed Telemetry"}
             {activeTab === "sms_gateway" && "Citizen Notification & Excise Integration"}
+            {activeTab === "calibration" && "Homography Speed Calibration Lab"}
+            {activeTab === "evaluation" && "Formal Evaluation & Benchmark Suite"}
+            {activeTab === "congestion" && "Predictive Congestion Analytics"}
+            {activeTab === "security" && "Security, RBAC & Audit Control"}
           </h2>
           <p className="text-muted mb-0 small">
-            End-to-end deep neural enforcement: YOLO11 + ByteTrack + PaddleOCR + 3D Volumetrics + Civic Dispatch
+            YOLO11 · ByteTrack · Homography Speed · ALPR · Red-Light · Triple-Riding · Near-Miss · Evidence Hash · JWT RBAC
           </p>
         </div>
 
@@ -162,6 +167,7 @@ function Dashboard() {
 
           {/* Graphical Analytics Charts (Recharts) */}
           <AnalyticsCharts statistics={statistics} vehicles={vehicleList} />
+          <CongestionPanel />
 
           {/* Quick CCTV Upload Action Card directly on Overview */}
           <div className="row g-4 mt-1">
@@ -340,6 +346,42 @@ function Dashboard() {
       {activeTab === "sms_gateway" && (
         <div className="fade-in">
           <CitizenSmsGateway challans={challanList} />
+        </div>
+      )}
+
+      {activeTab === "multicam" && (
+        <div className="fade-in">
+          <MultiCameraPanel />
+        </div>
+      )}
+
+      {activeTab === "evidence" && (
+        <div className="fade-in">
+          <EvidencePanel />
+        </div>
+      )}
+
+      {activeTab === "calibration" && (
+        <div className="fade-in">
+          <CalibrationPanel />
+        </div>
+      )}
+
+      {activeTab === "evaluation" && (
+        <div className="fade-in">
+          <EvaluationPanel />
+        </div>
+      )}
+
+      {activeTab === "congestion" && (
+        <div className="fade-in">
+          <CongestionPanel />
+        </div>
+      )}
+
+      {activeTab === "security" && (
+        <div className="fade-in">
+          <SecurityPanel />
         </div>
       )}
     </Layout>

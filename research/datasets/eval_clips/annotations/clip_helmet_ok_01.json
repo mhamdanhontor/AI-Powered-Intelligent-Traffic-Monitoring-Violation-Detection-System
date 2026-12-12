@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_helmet_ok_01",
+  "video": "videos/clip_helmet_ok_01.mp4",
+  "label": "none",
+  "plate_gt": "ICT-1182",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "has_helmet": true
+  }
+}

@@ -24,6 +24,13 @@ from app.services.overweight_detector import OverweightDetector
 from app.services.pothole_detector import PotholeDetector
 from app.services.litter_detector import LitterDetector
 from app.services.challan_service import ChallanService
+from app.services.red_light_detector import RedLightDetector
+from app.services.triple_riding_detector import TripleRidingDetector
+from app.services.near_miss_detector import NearMissDetector
+from app.services.evidence_service import evidence_service
+from app.services.pdf_challan_service import pdf_challan_service
+from app.services.congestion_forecaster import congestion_forecaster
+from app.services.plate_validator import postprocess_ocr_plate
 
 from app.database import SessionLocal
 from app.models.violation_model import TrackedVehicleRecord
@@ -58,6 +65,7 @@ def detect_vehicles(video_path: str):
         fps=fps,
         frame_height=frame_height,
         speed_limit=60.0,
+        use_homography=True,
     )
 
     wrong_way_detector = WrongWayDetector(
@@ -83,6 +91,27 @@ def detect_vehicles(video_path: str):
         violation_manager=violation_manager,
         challan_service=challan_service,
     )
+
+    red_light_detector = RedLightDetector(
+        violation_manager=violation_manager,
+        frame_height=frame_height,
+        light_phase="RED",
+        video_name=video_name,
+    )
+
+    triple_riding_detector = TripleRidingDetector(
+        violation_manager=violation_manager,
+        video_name=video_name,
+    )
+
+    near_miss_detector = NearMissDetector(
+        violation_manager=violation_manager,
+        video_name=video_name,
+    )
+
+    evidence_created = 0
+    evidence_keys = set()
+    peak_vehicles = 0
 
     # Dictionary to keep the final summary state of every vehicle seen
     master_vehicle_records: Dict[int, dict] = {}
@@ -136,6 +165,8 @@ def detect_vehicles(video_path: str):
         # ------------------------------------------
         # 5. Core Vehicle Analytics
         # ------------------------------------------
+        peak_vehicles = max(peak_vehicles, len(vehicles))
+
         for vehicle in vehicles:
             trajectory_manager.update(vehicle)
             statistics.update(vehicle)
@@ -144,6 +175,7 @@ def detect_vehicles(video_path: str):
             violation_manager.add_overspeed(vehicle, video_name=video_name)
             wrong_way_detector.update(vehicle)
             overweight_detector.update(vehicle, frame_width=frame_width, frame_height=frame_height)
+            red_light_detector.update(vehicle)
 
         # ------------------------------------------
         # 6. Helmet Detection
@@ -169,13 +201,14 @@ def detect_vehicles(video_path: str):
                 if not cached_text or len(str(cached_text).strip()) < 3:
                     read_text = ocr_service.read_plate(vehicle.plate_crop)
                     if read_text and len(str(read_text).strip()) >= 3:
+                        read_text = postprocess_ocr_plate(read_text) or read_text
                         plate_detector.update_cached_text(vehicle.track_id, read_text)
                         vehicle.plate_text = read_text
                 else:
                     vehicle.plate_text = cached_text
 
         # ------------------------------------------
-        # 8. Littering Detection
+        # 8. Littering + Triple-Riding + Near-Miss
         # ------------------------------------------
         litter_detector.update(
             frame=frame,
@@ -184,6 +217,41 @@ def detect_vehicles(video_path: str):
             frame_number=frame_number,
             video_name=video_name,
         )
+        triple_riding_detector.update(vehicles, vehicle_results)
+        near_miss_detector.update(vehicles)
+
+        # Evidence packages once per track+violation type
+        for vehicle in vehicles:
+            flags = []
+            if vehicle.overspeed:
+                flags.append("overspeed")
+            if vehicle.wrong_way:
+                flags.append("wrong_way")
+            if vehicle.has_helmet is False:
+                flags.append("no_helmet")
+            if vehicle.metadata.get("red_light"):
+                flags.append("red_light")
+            if vehicle.metadata.get("triple_riding"):
+                flags.append("triple_riding")
+            if vehicle.metadata.get("near_miss"):
+                flags.append("near_miss")
+            for flag in flags:
+                key = (vehicle.track_id, flag)
+                if key in evidence_keys or evidence_created >= 40:
+                    continue
+                evidence_keys.add(key)
+                evidence_service.create_package(
+                    frame=frame,
+                    violation_type=flag,
+                    track_id=vehicle.track_id,
+                    plate_number=vehicle.plate_text or "",
+                    frame_number=frame_number,
+                    video_name=video_name,
+                    plate_crop=vehicle.plate_crop,
+                    bbox=vehicle.bbox,
+                    metadata={"all_flags": flags},
+                )
+                evidence_created += 1
 
         # ------------------------------------------
         # 9. Update Master Records for Vehicle Registry
@@ -253,13 +321,29 @@ def detect_vehicles(video_path: str):
     all_violations = violation_manager.get_all()
     all_challans = challan_service.get_all_challans(video_name=video_name)
 
+    # Generate PDF/HTML challan receipts for issued citations
+    for ch in all_challans[:25]:
+        try:
+            pdf_challan_service.generate(ch)
+        except Exception:
+            pass
+
+    congestion = congestion_forecaster.record(
+        vehicle_count=peak_vehicles,
+        camera_id="batch_upload",
+        persist=True,
+    )
+
     return {
         "statistics": statistics.get_statistics(),
         "vehicles_crossed": line_counter.vehicle_count,
         "speed_estimation": speed_estimator.vehicle_speed,
+        "speed_calibration": getattr(speed_estimator, "calibration_mode", "uncalibrated"),
         "violations": all_violations,
         "challans": all_challans,
         "potholes": pothole_detector.get_all_potholes(),
+        "evidence_count": evidence_created,
+        "congestion": congestion,
         "output_video": str(processor.output_path),
         "output_filename": processor.output_path.name,
     }

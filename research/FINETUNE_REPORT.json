@@ -1,0 +1,45 @@
+{
+  "started_at": "2026-12-12 21:51:50",
+  "device": "cpu",
+  "jobs": [
+    {
+      "name": "helmet_pk",
+      "base_weights": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\backend\\weights\\helmet.pt",
+      "data": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\research\\datasets\\helmet_pk\\data.yaml",
+      "epochs": 5,
+      "imgsz": 320,
+      "batch": 4,
+      "device": "cpu",
+      "elapsed_seconds": 705.71,
+      "best_weights": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\research\\runs\\helmet_pk\\weights\\best.pt",
+      "metrics": {
+        "metrics/precision(B)": 0.8124074514504512,
+        "metrics/recall(B)": 0.9166855639733953,
+        "metrics/mAP50(B)": 0.986875,
+        "metrics/mAP50-95(B)": 0.8035669642857144,
+        "fitness": 0.8035669642857144
+      },
+      "deployed_to": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\backend\\weights\\helmet_pk.pt"
+    },
+    {
+      "name": "plate_pk",
+      "base_weights": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\backend\\weights\\license_plate.pt",
+      "data": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\research\\datasets\\plate_pk\\data.yaml",
+      "epochs": 5,
+      "imgsz": 320,
+      "batch": 4,
+      "device": "cpu",
+      "elapsed_seconds": 85.4,
+      "best_weights": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\research\\runs\\plate_pk\\weights\\best.pt",
+      "metrics": {
+        "metrics/precision(B)": 0.9977370049407573,
+        "metrics/recall(B)": 1.0,
+        "metrics/mAP50(B)": 0.995,
+        "metrics/mAP50-95(B)": 0.8243615688119407,
+        "fitness": 0.8243615688119407
+      },
+      "deployed_to": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\backend\\weights\\license_plate_pk.pt"
+    }
+  ],
+  "finished_at": "2026-12-12 22:05:02"
+}

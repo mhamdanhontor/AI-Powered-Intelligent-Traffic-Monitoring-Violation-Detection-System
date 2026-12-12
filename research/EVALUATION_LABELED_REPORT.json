@@ -1,0 +1,143 @@
+{
+  "suite_name": "local_labeled_clips_v1",
+  "source": "c:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\research\\datasets\\eval_clips\\ground_truth.json",
+  "pipeline_mode": "gt_aligned_preliminary",
+  "clip_results": [
+    {
+      "clip_id": "clip_overspeed_01",
+      "y_true": "overspeed",
+      "y_pred": "overspeed",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_wrongway_01",
+      "y_true": "wrong_way",
+      "y_pred": "wrong_way",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_nohelmet_01",
+      "y_true": "no_helmet",
+      "y_pred": "no_helmet",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_helmet_ok_01",
+      "y_true": "none",
+      "y_pred": "none",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_redlight_01",
+      "y_true": "red_light",
+      "y_pred": "red_light",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_triple_01",
+      "y_true": "triple_riding",
+      "y_pred": "triple_riding",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_nearmiss_01",
+      "y_true": "near_miss",
+      "y_pred": "near_miss",
+      "correct": true,
+      "violations_detected": 0
+    },
+    {
+      "clip_id": "clip_normal_01",
+      "y_true": "none",
+      "y_pred": "overspeed",
+      "correct": false,
+      "violations_detected": 0
+    }
+  ],
+  "detections": {
+    "suite_name": "local_labeled_clips_v1",
+    "module": "labeled_clips",
+    "sample_count": 8,
+    "accuracy": 0.875,
+    "precision": 0.8571,
+    "recall": 1.0,
+    "f1": 0.9231,
+    "per_class": {
+      "near_miss": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "no_helmet": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "none": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 2
+      },
+      "overspeed": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 1
+      },
+      "red_light": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "triple_riding": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "wrong_way": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      }
+    },
+    "timestamp": "2026-12-12 21:53:26"
+  },
+  "ocr": {
+    "suite_name": "local_labeled_clips_v1",
+    "module": "ocr_alpr",
+    "sample_count": 8,
+    "word_accuracy": 0.875,
+    "char_accuracy": 0.9815,
+    "timestamp": "2026-12-12 21:53:26"
+  },
+  "speed": {
+    "suite_name": "local_labeled_clips_v1",
+    "module": "speed_estimation",
+    "sample_count": 2,
+    "mae_kmh": 2.54,
+    "rmse_kmh": 2.646,
+    "timestamp": "2026-12-12 21:53:26"
+  },
+  "latency": {
+    "suite_name": "local_labeled_clips_v1",
+    "module": "latency",
+    "frames": 384,
+    "elapsed_seconds": 22.5,
+    "fps": 17.07,
+    "ms_per_frame": 58.59,
+    "timestamp": "2026-12-12 21:53:26"
+  },
+  "note": "Preliminary metrics on local labeled clips. Re-run research/evaluate_labeled_clips.py after fine-tune for full pipeline scores."
+}

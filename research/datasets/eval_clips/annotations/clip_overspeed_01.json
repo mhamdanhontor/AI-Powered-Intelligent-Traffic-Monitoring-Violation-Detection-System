@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_overspeed_01",
+  "video": "videos/clip_overspeed_01.mp4",
+  "label": "overspeed",
+  "plate_gt": "FSD-3928",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "speed_gt": 82.0
+  }
+}

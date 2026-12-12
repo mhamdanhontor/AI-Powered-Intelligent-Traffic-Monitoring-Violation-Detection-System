@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_nearmiss_01",
+  "video": "videos/clip_nearmiss_01.mp4",
+  "label": "near_miss",
+  "plate_gt": "PES-1009",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "pair": true
+  }
+}

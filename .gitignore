@@ -4,6 +4,9 @@ __pycache__/
 
 backend/output/
 backend/uploads/
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
 
 .env
 
@@ -13,3 +16,10 @@ backend/uploads/
 *.log
 
 archive/
+
+# Training artifacts (regenerable; keep scripts/notebooks/reports)
+research/runs/
+research/datasets/**/*.cache
+research/datasets/**/labels/*.cache
+**/__pycache__/
+*.pt.cache

@@ -93,6 +93,9 @@ def statistics(video_name: Optional[str] = Query(None)):
         overweight = 0
         pothole = 0
         littering = 0
+        red_light = 0
+        triple_riding = 0
+        near_miss = 0
         total_fines = 0.0
 
         for v in violations:
@@ -109,6 +112,12 @@ def statistics(video_name: Optional[str] = Query(None)):
                 pothole += 1
             elif v_type == "littering":
                 littering += 1
+            elif v_type == "red_light":
+                red_light += 1
+            elif v_type == "triple_riding":
+                triple_riding += 1
+            elif v_type == "near_miss":
+                near_miss += 1
 
         for c in challans:
             total_fines += (c.fine_amount or 0.0)
@@ -122,6 +131,9 @@ def statistics(video_name: Optional[str] = Query(None)):
             "overweight": overweight,
             "pothole": pothole,
             "littering": littering,
+            "red_light": red_light,
+            "triple_riding": triple_riding,
+            "near_miss": near_miss,
             "total_challans": len(challans),
             "total_fines": round(total_fines, 2),
         }

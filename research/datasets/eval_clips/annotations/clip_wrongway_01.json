@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_wrongway_01",
+  "video": "videos/clip_wrongway_01.mp4",
+  "label": "wrong_way",
+  "plate_gt": "LHR-7099",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "direction": "up"
+  }
+}

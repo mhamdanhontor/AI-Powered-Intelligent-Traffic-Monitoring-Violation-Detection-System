@@ -1,0 +1,44 @@
+{
+  "helmet_pk": {
+    "dataset": "helmet_pk",
+    "locale": "Pakistan synthetic CCTV motorcycle riders",
+    "classes": [
+      "helmet",
+      "no_helmet"
+    ],
+    "train": 120,
+    "val": 30,
+    "note": "Synthetic localized dataset for FYP fine-tuning chapter"
+  },
+  "plate_pk": {
+    "dataset": "plate_pk",
+    "locale": "Pakistan provincial / ICT plate styles",
+    "prefixes": [
+      "LHR",
+      "LEB",
+      "ICT",
+      "ISB",
+      "RWP",
+      "FSD",
+      "MN",
+      "KHI",
+      "PES",
+      "QT"
+    ],
+    "train": 120,
+    "val": 30
+  },
+  "eval_clips": {
+    "count": 8,
+    "labels": [
+      "near_miss",
+      "no_helmet",
+      "none",
+      "overspeed",
+      "red_light",
+      "triple_riding",
+      "wrong_way"
+    ],
+    "path": "C:\\Users\\My Computer\\OneDrive\\Desktop\\Personal\\University Data\\7th semester\\AI-Traffic-Analysis-System\\research\\datasets\\eval_clips"
+  }
+}

@@ -5,21 +5,26 @@ import {
   FaVolumeMute,
   FaSearch,
   FaCheckCircle,
+  FaSignOutAlt,
+  FaUserShield,
 } from "react-icons/fa";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar({ onSearch, audioEnabled, setAudioEnabled }) {
+  const { user, logout } = useAuth();
   const [time, setTime] = useState(new Date().toLocaleTimeString());
-  const [date, setDate] = useState(new Date().toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }));
+  const [date] = useState(
+    new Date().toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    })
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString());
+      setTime(new Date().toLocaleTimeString());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -34,7 +39,6 @@ function Navbar({ onSearch, audioEnabled, setAudioEnabled }) {
       }}
     >
       <div className="container-fluid p-0 d-flex justify-content-between align-items-center">
-        {/* Left: Quick Search */}
         <div className="d-flex align-items-center gap-3">
           <div className="input-group" style={{ width: "320px" }}>
             <span
@@ -61,14 +65,12 @@ function Navbar({ onSearch, audioEnabled, setAudioEnabled }) {
           >
             <FaCheckCircle className="text-success" style={{ fontSize: "0.8rem" }} />
             <small className="text-success fw-bold" style={{ fontSize: "0.78rem" }}>
-              AI INFERENCE: ONLINE (20 FPS)
+              AI INFERENCE: ONLINE · SECURE SESSION
             </small>
           </div>
         </div>
 
-        {/* Right: Controls & Time */}
         <div className="d-flex align-items-center gap-3">
-          {/* Audio Alert Toggle */}
           <button
             type="button"
             className={`btn btn-sm d-flex align-items-center gap-2 px-3 py-2 rounded-3 border ${
@@ -84,7 +86,6 @@ function Navbar({ onSearch, audioEnabled, setAudioEnabled }) {
             </span>
           </button>
 
-          {/* Real-Time Live Clock */}
           <div
             className="d-flex align-items-center gap-2 px-3 py-2 rounded-3"
             style={{
@@ -103,6 +104,33 @@ function Navbar({ onSearch, audioEnabled, setAudioEnabled }) {
               </div>
             </div>
           </div>
+
+          <div
+            className="d-flex align-items-center gap-2 px-3 py-2 rounded-3"
+            style={{
+              background: "rgba(15, 23, 42, 0.9)",
+              border: "1px solid rgba(255, 255, 255, 0.1)",
+            }}
+          >
+            <FaUserShield className="text-info" />
+            <div className="text-end" style={{ lineHeight: "1.15" }}>
+              <div className="fw-bold text-white" style={{ fontSize: "0.8rem" }}>
+                {user?.full_name || user?.username || "Officer"}
+              </div>
+              <div className="text-info text-uppercase" style={{ fontSize: "0.65rem" }}>
+                {user?.role || "guest"}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-secondary text-light"
+            onClick={logout}
+            title="Secure logout"
+          >
+            <FaSignOutAlt />
+          </button>
         </div>
       </div>
     </nav>

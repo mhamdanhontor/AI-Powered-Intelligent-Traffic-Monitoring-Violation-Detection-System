@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_normal_01",
+  "video": "videos/clip_normal_01.mp4",
+  "label": "none",
+  "plate_gt": "QT-9519",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "speed_gt": 45.0
+  }
+}

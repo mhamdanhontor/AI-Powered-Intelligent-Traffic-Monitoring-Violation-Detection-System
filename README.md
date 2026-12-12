@@ -2,6 +2,8 @@
 
 An AI-powered traffic monitoring and analysis system for processing CCTV/traffic videos with computer vision. The project combines a **FastAPI backend**, **React + Vite dashboard**, **YOLO11**, **OpenCV**, **PaddleOCR**, **SQLAlchemy/SQLite**, and **JSON reporting**.
 
+**Version 3.0 (FYP standout build)** adds JWT/RBAC security, homography speed calibration, red-light / triple-riding / near-miss detection, evidence hashing, PDF e-challans, multi-camera command center, congestion forecasting, formal evaluation suite, and ONNX edge hooks.
+
 ## Features
 
 - Vehicle detection with YOLO11
@@ -9,20 +11,30 @@ An AI-powered traffic monitoring and analysis system for processing CCTV/traffic
 - Bidirectional vehicle counting (Adaptive lines)
 - Vehicle classification
 - Counting-line analysis
-- Speed-estimation pipeline (Bidirectional + Trajectory fallback)
+- Speed-estimation pipeline (Bidirectional + Homography calibration + Trajectory fallback)
 - Wrong-way detection (Adaptive dominant flow)
 - Helmet-status detection pipeline (Fixed false positive filtering)
-- Number-plate detection and cached OCR pipeline
+- Number-plate detection and cached OCR pipeline with **Pakistan plate validation**
+- **Red-light / stop-line violation detection**
+- **Motorcycle triple-riding detection**
+- **Near-miss / collision-risk analytics**
 - **Overweight vehicle violation detection** (3D volumetric load & perspective estimation)
 - **Road surface pothole & crater hazard detection**
 - **Vehicle littering & trash-dropping detection**
-- **Automated Electronic Challan (E-Citation) generation system**
+- **Automated Electronic Challan (E-Citation) + PDF/HTML receipts + public verify URL**
+- **Tamper-evident evidence packages** (watermarked frames + SHA-256)
+- **Live stream hardening** (RTSP / IP webcam / laptop cam + reconnect)
+- **Multi-camera command center**
+- **Predictive congestion forecasting**
+- **Formal evaluation suite** (precision/recall/F1, OCR accuracy, speed MAE, FPS)
+- **ONNX export / edge benchmark hooks**
+- **JWT authentication, RBAC roles (admin/officer/viewer/auditor), audit trail**
 - Official printable/downloadable E-Challan receipts with fine amounts and legal violation codes
 - Traffic-violation recording with multi-video isolation
 - Annotated processed-video generation (HUD stats, defect & violation tags)
-- SQLite persistence (Violations, Tracked Vehicles, Challans)
+- SQLite persistence (Violations, Tracked Vehicles, Challans, Users, Evidence, Cameras, Metrics)
 - JSON reporting
-- React + Vite dashboard
+- React + Vite secure dashboard (login gate + enhanced modules)
 - Processed-video playback and download
 - JSON report download
 - SQLite database download
@@ -234,6 +246,17 @@ Frontend:
 ```text
 http://localhost:5173
 ```
+
+### Demo logins (RBAC)
+
+| Username | Password | Role |
+|---|---|---|
+| `admin` | `Admin@Traffic2026` | Full access + ONNX export |
+| `officer` | `Officer@Traffic2026` | Enforcement / calibration |
+| `viewer` | `Viewer@Traffic2026` | Read-mostly dashboard |
+| `auditor` | `Auditor@Traffic2026` | Audit + metrics |
+
+Login is required for the dashboard. Advanced modules live under `/api/auth`, `/api/calibration`, `/api/evaluation`, `/api/cameras`, `/api/evidence`, `/api/congestion`, `/api/edge`.
 
 ## Processing Workflow
 

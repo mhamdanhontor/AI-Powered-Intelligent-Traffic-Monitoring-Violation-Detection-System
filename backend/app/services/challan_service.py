@@ -43,6 +43,24 @@ class ChallanService:
             "base_fine": 1000.0,
             "authority": "Traffic Police Department",
         },
+        "red_light": {
+            "code": "MVO-SEC-99-SIGNAL",
+            "title": "Disregarding Traffic Signal / Red Light Jump",
+            "base_fine": 4000.0,
+            "authority": "Traffic Police Department",
+        },
+        "triple_riding": {
+            "code": "MVO-SEC-98-OVERLOAD",
+            "title": "Motorcycle Triple Riding / Excess Passengers",
+            "base_fine": 1500.0,
+            "authority": "Traffic Police Department",
+        },
+        "near_miss": {
+            "code": "SAFE-ALERT-NEARMISS",
+            "title": "Near-Miss / Collision Risk Event (Advisory)",
+            "base_fine": 0.0,
+            "authority": "Road Safety Analytics Unit",
+        },
     }
 
     def __init__(self):

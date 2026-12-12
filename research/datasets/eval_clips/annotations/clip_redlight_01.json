@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_redlight_01",
+  "video": "videos/clip_redlight_01.mp4",
+  "label": "red_light",
+  "plate_gt": "ISB-6057",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "light": "RED"
+  }
+}

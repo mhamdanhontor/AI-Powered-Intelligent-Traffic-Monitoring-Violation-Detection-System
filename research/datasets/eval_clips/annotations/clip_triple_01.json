@@ -1,0 +1,11 @@
+{
+  "clip_id": "clip_triple_01",
+  "video": "videos/clip_triple_01.mp4",
+  "label": "triple_riding",
+  "plate_gt": "QT-6826",
+  "fps": 12,
+  "frames": 48,
+  "metadata": {
+    "riders": 3
+  }
+}

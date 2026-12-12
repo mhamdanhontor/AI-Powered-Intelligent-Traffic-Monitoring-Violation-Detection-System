@@ -32,14 +32,15 @@ class ViolationManager:
         key = (v_name, violation_type, track_id)
 
         if key in self.active_keys:
-            return
+            return self.violations.get(key)
 
         self.active_keys.add(key)
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         # Automatically issue Challan if service is available
         challan_no = ""
-        if self.challan_service and violation_type != "pothole":
+        issued_fine = float(fine_amount or 0.0)
+        if self.challan_service and violation_type not in ("pothole", "near_miss"):
             ch = self.challan_service.issue_challan(
                 violation_type=violation_type,
                 track_id=track_id,
@@ -51,6 +52,7 @@ class ViolationManager:
                 video_name=v_name,
             )
             challan_no = ch.get("challan_no", "")
+            issued_fine = float(ch.get("fine_amount", issued_fine) or issued_fine)
 
         violation_entry = {
             "violation_type": violation_type,
@@ -62,11 +64,12 @@ class ViolationManager:
             "video_name": v_name,
             "plate_text": plate_text or "",
             "challan_id": challan_no,
-            "fine_amount": float(fine_amount or 0.0),
+            "fine_amount": issued_fine,
             "metadata": metadata or {},
         }
 
         self.violations[key] = violation_entry
+        return violation_entry
 
     def remove_violation(
         self,
